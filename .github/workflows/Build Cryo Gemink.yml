@@ -101,7 +101,7 @@ jobs:
       KERNEL_TAG: GKICA${{ matrix.ksu == 'noksu' && '-NoKSU' || '' }}
       KERNEL_LOC_DIR: common_${{ matrix.base }}${{ matrix.ksu == 'noksu' && '_noksu' || '' }}
       KERNEL_NAME: gkica
-      KERNEL_REPO: https://github.com/Sxmuel-Z15/Zat
+      KERNEL_REPO: https://github.com/Sxmuel-Z15/Zat.git
       KERNEL_BRANCH: GKICA
       DEFCONFIG_NAME: gki_defconfig
       LOCAL_VERSION: -Zat-GKICA
