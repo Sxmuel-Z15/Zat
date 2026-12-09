@@ -1845,7 +1845,16 @@ jobs:
             echo 'KBUILD_CFLAGS += -Wno-implicit-function-declaration' >> Makefile
           fi
           # Tool host (dtc): redam peringatan clang baru. Harus KBUILD_HOSTCFLAGS, bukan HOSTCFLAGS.
-          echo 'KBUILD_HOSTCFLAGS += -Wno-unused-but-set-global' >> Makefile
+                    echo 'KBUILD_CFLAGS += -march=armv8-a+crypto -mtune=cortex-a73' >> Makefile
+          echo 'KBUILD_LDFLAGS += --lto-O3' >> Makefile
+          echo 'subdir-ccflags-y += -O3' >> kernel/sched/Makefile
+          echo 'subdir-ccflags-y += -O3' >> mm/Makefile
+          echo 'subdir-ccflags-y += -O3' >> net/Makefile
+          echo 'subdir-ccflags-y += -O3' >> drivers/gpu/drm/Makefile
+
+          if [ "$TOOLCHAIN_TYPE" = "custom-tools" ]; then
+            echo 'KBUILD_CFLAGS += -mllvm -polly -mllvm -polly-vectorizer=stripmine' >> Makefile
+          fi
           
           echo "✅ Flag Makefile ($TOOLCHAIN_TYPE) ditambahkan"
 
