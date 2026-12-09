@@ -506,8 +506,11 @@ jobs:
             -d CONFIG_ZRAM_DEF_COMP_842 \
             -d CONFIG_KERNEL_BZIP2 \
             -d CONFIG_KERNEL_UNCOMPRESSED \
-            -e CONFIG_NO_HZ_IDLE \
-            -e CONFIG_HZ_300 \
+                        -e CONFIG_NO_HZ_IDLE \
+            -d CONFIG_HZ_300 \
+            -e CONFIG_HZ_1000 \
+            -e CONFIG_PREEMPT \
+            -d CONFIG_PREEMPT_VOLUNTARY \
             -e CONFIG_KPROFILES \
             -e CONFIG_I2C_MSM_GENI
           
